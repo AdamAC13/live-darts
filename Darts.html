@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>How To Have Fun With Darts</title>
+<style>
+  :root{
+    --bg:#070809;
+    --panel:#0e1113;
+    --panel2:#0b0d0f;
+    --text:#f2f2f2;
+    --muted:#b8c0c8;
+    --green:#00c853;
+    --red:#ff2d2d;
+    --silver:#bfc7cf;
+    --gold:#ffd54a;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background:
+      radial-gradient(900px 600px at 20% 10%, rgba(0,200,83,0.14), transparent 55%),
+      radial-gradient(900px 600px at 85% 30%, rgba(255,45,45,0.10), transparent 55%),
+      radial-gradient(1100px 900px at 50% 120%, rgba(255,213,74,0.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    text-align:center;
+  }
+
+  h1,h2,h3{margin:0 0 12px 0}
+  p,li{line-height:1.7; font-size:1.05rem; color:var(--text)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+
+  /* HERO */
+  .hero{
+    min-height:28vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:42px 0 22px;
+  }
+  .heroCard{
+    width:min(980px, 92vw);
+    background:
+      radial-gradient(900px 250px at 50% 0%, rgba(0,200,83,0.18), transparent 65%),
+      linear-gradient(135deg, rgba(20,26,29,0.95), rgba(10,12,14,0.95));
+    border:1px solid rgba(191,199,207,0.18);
+    border-radius:22px;
+    padding:28px 22px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+    position:relative;
+    overflow:hidden;
+  }
+  .heroCard:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(220px 220px at 12% 20%, rgba(255,45,45,0.18), transparent 62%),
+      radial-gradient(260px 260px at 88% 18%, rgba(0,200,83,0.18), transparent 62%),
+      radial-gradient(260px 260px at 50% 120%, rgba(255,213,74,0.10), transparent 62%);
+    filter: blur(12px);
+    opacity:0.7;
+    pointer-events:none;
+  }
+  .heroInner{position:relative}
+  .heroKicker{
+    color:var(--muted);
+    font-weight:600;
+    letter-spacing:0.10em;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    margin-bottom:10px;
+  }
+  .heroTitle{
+    font-size: clamp(2.4rem, 4vw, 4.2rem);
+    line-height:1.05;
+    margin:0;
+    text-shadow: 0 0 24px rgba(0,200,83,0.25);
+  }
+  .heroSub{
+    color:rgba(242,242,242,0.86);
+    max-width:72ch;
+    margin:10px auto 0;
+    font-size:1.05rem;
+  }
+
+  /* GRID */
+  .games{padding:18px 0 40px}
+  .sectionTitle{
+    margin:18px 0 14px;
+    font-size:1.35rem;
+    color:#e7edf3;
+  }
+  .game-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:16px;
+    margin-top:14px;
+  }
+  .game-card{
+    text-align:left;
+    background: linear-gradient(135deg, rgba(18,22,25,0.92), rgba(11,13,15,0.92));
+    border:1px solid rgba(191,199,207,0.18);
+    border-radius:18px;
+    padding:16px 16px 14px;
+    cursor:pointer;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .game-card:before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:4px;
+    background: linear-gradient(180deg, rgba(0,200,83,0.95), rgba(255,45,45,0.65));
+    opacity:0.75;
+  }
+  .game-card:hover{
+    transform: translateY(-2px);
+    border-color: rgba(0,200,83,0.55);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.36);
+  }
+  .game-card .name{
+    font-size:1.28rem;
+    font-weight:850;
+    margin-bottom:8px;
+    letter-spacing:0.01em;
+    color:#f6fbff;
+    text-shadow: 0 0 18px rgba(0,200,83,0.10);
+  }
+  .game-card .meta{
+    color:var(--muted);
+    font-size:0.95rem;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .pill{
+    border:1px solid rgba(191,199,207,0.20);
+    padding:5px 10px;
+    border-radius:999px;
+    background: rgba(255,255,255,0.06);
+    color:#f0f6fb;
+    font-weight:700;
+    letter-spacing:0.02em;
+  }
+
+  /* GAME INFO PAGE */
+  #gamePage{display:none}
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:18px 0 10px;
+  }
+  .back{
+    color:rgba(0,200,83,0.95);
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.05rem;
+    user-select:none;
+  }
+  .back:hover{opacity:0.85}
+  .pageTitle{
+    font-size:1.90rem;
+    text-align:left;
+    margin:0;
+    font-weight:900;
+    text-shadow: 0 0 16px rgba(0,0,0,0.35);
+  }
+
+  .gameLayout{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap:16px;
+    padding:12px 0 18px;
+  }
+  @media (max-width: 980px){
+    .gameLayout{grid-template-columns:1fr}
+  }
+
+  .panel{
+    background: linear-gradient(135deg, rgba(16,20,23,0.94), rgba(9,11,13,0.94));
+    border:1px solid rgba(191,199,207,0.18);
+    border-radius:18px;
+    padding:16px;
+    text-align:left;
+    box-shadow: 0 16px 46px rgba(0,0,0,0.35);
+  }
+  .panel h3{
+    margin:0 0 10px 0;
+    color:#e7edf3;
+    font-size:1.10rem;
+    font-weight:900;
+    letter-spacing:0.02em;
+  }
+  .rules{
+    color:#eef3f8;
+  }
+  .rules h4{
+    margin:14px 0 8px;
+    font-size:1.05rem;
+    color:#dce7f2;
+    font-weight:850;
+  }
+  .rules ul{margin:8px 0 0 18px}
+  .rules li{margin:6px 0; color:rgba(242,242,242,0.92)}
+  .muted{color:var(--muted)}
+  .divider{
+    height:1px;
+    background: rgba(191,199,207,0.14);
+    margin:12px 0;
+  }
+
+  .optionRow{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:flex-end;
+  }
+  label{
+    display:block;
+    color:#f0f6fb;
+    font-size:0.85rem;
+    margin-bottom:6px;
+    font-weight:900;
+    letter-spacing:0.10em;
+    text-transform:uppercase;
+  }
+  select, input{
+    width: 220px;
+    max-width: 100%;
+    background: rgba(0,0,0,0.25);
+    border:1px solid rgba(191,199,207,0.20);
+    border-radius:12px;
+    color:var(--text);
+    padding:10px 12px;
+    outline:none;
+  }
+  select:focus, input:focus{
+    border-color: rgba(0,200,83,0.55);
+    box-shadow: 0 0 0 4px rgba(0,200,83,0.12);
+  }
+
+  .bigPlay{
+    margin-top:14px;
+    width:100%;
+    padding:13px 16px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:900;
+    font-size:1.08rem;
+    background: linear-gradient(135deg, rgba(0,200,83,0.95), rgba(0,140,60,0.95));
+    color:#07100a;
+    box-shadow: 0 18px 50px rgba(0,200,83,0.18);
+    transition: transform .18s ease, filter .18s ease;
+  }
+  .bigPlay:hover{transform: translateY(-1px); filter: brightness(1.06)}
+  .bigPlay:active{transform: translateY(0px); filter: brightness(0.98)}
+
+  /* BOARD PAGE */
+  #boardPage{display:none}
+  .boardLayout{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:16px;
+    padding:14px 0 40px;
+  }
+  @media (max-width: 980px){
+    .boardLayout{grid-template-columns:1fr}
+  }
+  .boardPanel{
+    background: linear-gradient(135deg, rgba(16,20,23,0.94), rgba(9,11,13,0.94));
+    border:1px solid rgba(191,199,207,0.18);
+    border-radius:18px;
+    padding:16px;
+    box-shadow: 0 16px 46px rgba(0,0,0,0.35);
+  }
+
+  .boardHeader{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .boardHeaderLeft{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    text-align:left;
+  }
+  .boardHeaderTitle{
+    font-weight:900;
+    font-size:1.15rem;
+  }
+  .boardHeaderSub{
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+
+  .controlsRow{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+
+  .iconBtn{
+    width:44px;height:44px;
+    border-radius:14px;
+    border:1px solid rgba(191,199,207,0.20);
+    background: rgba(0,0,0,0.18);
+    color:var(--text);
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    user-select:none;
+    font-size:18px;
+  }
+  .iconBtn:hover{
+    transform: translateY(-1px);
+    border-color: rgba(0,200,83,0.45);
+    background: rgba(0,0,0,0.25);
+  }
+  .iconBtn:active{transform: translateY(0px)}
+
+  .missBtn{
+    border-color: rgba(255,45,45,0.70);
+    background: rgba(255,45,45,0.18);
+    color: #ffd4d4;
+    font-weight:950;
+    width:auto;
+    padding:0 14px;
+    gap:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    letter-spacing:0.06em;
+  }
+  .missDot{
+    width:10px;height:10px;border-radius:999px;
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(255,45,45,0.55);
+  }
+
+  .undoBtn{
+    width:auto;
+    padding:0 14px;
+    gap:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    letter-spacing:0.06em;
+    font-weight:950;
+    border-color: rgba(191,199,207,0.55);
+    background: rgba(191,199,207,0.12);
+    color: #eef3f8;
+    font-size:14px;
+  }
+  .undoIcon{
+    font-size:18px;
+    line-height:1;
+    opacity:0.95;
+  }
+
+  /* Scoreboard */
+  .scorePanelHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .addPlayerBtn{
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid rgba(0,200,83,0.45);
+    background: rgba(0,200,83,0.12);
+    color:#caffe2;
+    cursor:pointer;
+    font-weight:850;
+  }
+  .addPlayerBtn:hover{filter:brightness(1.06)}
+  .players{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .playerCard{
+    border:1px solid rgba(191,199,207,0.18);
+    border-radius:16px;
+    padding:12px;
+    background: rgba(0,0,0,0.20);
+  }
+  .playerTop{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .playerName{
+    font-weight:900;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .turnMarker{
+    color:rgba(0,200,83,0.95);
+    font-size:1.05rem;
+  }
+  .playerScore{
+    font-weight:950;
+    font-size:1.35rem;
+  }
+  .playerMeta{
+    margin-top:8px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    color:var(--muted);
+    font-size:0.92rem;
+  }
+  .tag{
+    padding:4px 10px;
+    border-radius:999px;
+    border:1px solid rgba(191,199,207,0.16);
+    background: rgba(0,0,0,0.16);
+  }
+  .checkoutTag{
+    border-color: rgba(255,213,74,0.30);
+    background: rgba(255,213,74,0.10);
+    color:#ffe9a8;
+  }
+
+  /* Dartboard */
+  #dartboard{
+    width: min(700px, 92vw);
+    aspect-ratio: 1 / 1;
+    display:block;
+    margin: 0 auto;
+    border-radius:50%;
+    border: 3px solid rgba(255,255,255,0.14);
+    background: #000;
+  }
+
+  /* On-board hint */
+  .targetHint{
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+  }
+  .targetChip{
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 14px;
+    border-radius:999px;
+    border:1px solid rgba(191,199,207,0.18);
+    background: rgba(0,0,0,0.22);
+    color:#e7edf3;
+    font-weight:700;
+  }
+  .targetNum{
+    width:36px;height:36px;border-radius:999px;
+    background: rgba(0,200,83,0.18);
+    border:1px solid rgba(0,200,83,0.40);
+    display:grid; place-items:center;
+    font-weight:950;
+    color:#d7ffea;
+  }
+
+  /* Fireworks overlay */
+  #fxCanvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    display:none;
+    z-index:9999;
+  }
+  .winBanner{
+    position:fixed;
+    inset:0;
+    display:none;
+    z-index:10000;
+    pointer-events:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+  }
+  .winBanner .box{
+    pointer-events:none;
+    width:min(780px, 94vw);
+    background: radial-gradient(900px 300px at 50% 0%, rgba(255,213,74,0.22), transparent 70%),
+                linear-gradient(135deg, rgba(18,22,25,0.95), rgba(8,10,12,0.95));
+    border:1px solid rgba(255,213,74,0.35);
+    border-radius:24px;
+    padding:22px 20px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.60);
+    text-align:center;
+  }
+  .winTitle{
+    font-size: clamp(2.0rem, 4.2vw, 3.2rem);
+    font-weight:950;
+    color:#fff6d3;
+    text-shadow: 0 0 24px rgba(255,213,74,0.20);
+    margin-bottom:10px;
+  }
+  .winSub{color:rgba(242,242,242,0.9)}
+</style>
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+<div class="winBanner" id="winBanner">
+  <div class="box">
+    <div class="winTitle" id="winTitle">WIN!</div>
+    <div class="winSub" id="winSub">Game shot!</div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <div class="hero">
+    <div class="heroCard">
+      <div class="heroInner">
+        <div class="heroKicker">How to have fun with</div>
+        <h1 class="heroTitle">DARTS 🎯</h1>
+        <div class="heroSub">
+          Pick a game, read the rules, then hit <b>Let’s play</b>. Built to feel like a proper darts night: legs, sets, checkouts, and big finishes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap games">
+    <div class="sectionTitle">Choose a Game</div>
+    <div class="game-grid" id="gameGrid"></div>
+  </div>
+</div>
+
+<!-- GAME INFO PAGE -->
+<div id="gamePage">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="back" onclick="goHome()">← Back</div>
+      <div style="width:20px"></div>
+    </div>
+
+    <div class="gameLayout">
+      <div class="panel">
+        <h2 class="pageTitle" id="gameTitle"></h2>
+        <div class="divider"></div>
+        <div class="rules" id="gameRules"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Options</h3>
+        <div class="muted" style="margin-bottom:10px">Set up the match before you start.</div>
+        <div id="gameOptions"></div>
+        <button class="bigPlay" onclick="startGame()">Let’s play</button>
+        <div class="muted" style="margin-top:10px;font-size:0.92rem">
+          Tip: add players on the right once you’re on the board.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOARD PAGE -->
+<div id="boardPage">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="back" onclick="backToGameInfo()">← Rules & options</div>
+      <div class="back" onclick="goHome()">🏠 Home</div>
+    </div>
+
+    <div class="boardLayout">
+      <div class="boardPanel">
+        <div class="boardHeader">
+          <div class="boardHeaderLeft">
+            <div class="boardHeaderTitle" id="boardTitle">Game</div>
+            <div class="boardHeaderSub" id="boardSub">Click the board to score.</div>
+          </div>
+          <div class="controlsRow">
+            <div class="iconBtn missBtn" onclick="registerMiss()" title="Miss">
+              <span class="missDot"></span><span>MISS</span>
+            </div>
+
+            <div class="iconBtn undoBtn" onclick="undoLast()" title="Undo">
+              <span class="undoIcon">↶</span><span>UNDO</span>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="dartboard" width="700" height="700"></canvas>
+
+        <div class="targetHint" id="targetHint" style="display:none">
+          <div class="targetChip">
+            <span class="muted">Target</span>
+            <span class="targetNum" id="targetNum">1</span>
+            <span class="muted" id="targetText">Hit 1 to move on</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="boardPanel">
+        <div class="scorePanelHeader">
+          <h3 style="margin:0;color:#e7edf3">Scoreboard</h3>
+          <button class="addPlayerBtn" onclick="addPlayer()">+ Add player</button>
+        </div>
+        <div class="muted" id="turnInfo" style="text-align:left;margin-bottom:10px;font-size:0.95rem">
+          Add players to begin.
+        </div>
+        <div class="players" id="players"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="clickSound" src="https://cdn.pixabay.com/audio/2022/03/10/audio_79c5a5d55f.mp3" preload="auto"></audio>
+<audio id="hitSound"   src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c1b4f08f4.mp3" preload="auto"></audio>
+<audio id="winSound"   src="https://cdn.pixabay.com/audio/2022/03/10/audio_8b2e0b07de.mp3" preload="auto"></audio>
+
+<script>
+/* ---------------------------
+   GAME DEFINITIONS (rules + options)
+---------------------------- */
+// REQUIRED ORDER: 20,1,18,...,5
+const dartNumbersOrder = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+
+const GAMES = {
+  classic: {
+    title: "Classic Darts (X01 Games)",
+    pills: ["X01", "Double out", "Sets & legs", "Voice"],
+    rulesHTML: `
+      <h4>What this game is</h4>
+      <ul>
+        <li>Everyone starts on the same score (usually <b>201</b>, <b>301</b>, or <b>501</b>).</li>
+        <li>Your goal is to reach <b>exactly zero</b> by subtracting what you score each dart.</li>
+        <li>You must finish on a <b>double</b> (the outer double ring) or <b>double bull</b> (50).</li>
+      </ul>
+
+      <h4>How turns work</h4>
+      <ul>
+        <li>Each player throws <b>3 darts per turn</b>.</li>
+        <li>Only after all 3 darts (or a checkout) does the turn move to the next player.</li>
+        <li>After your turn, your total for the turn is called out.</li>
+      </ul>
+
+      <h4>Scoring and finishing</h4>
+      <ul>
+        <li>Single = face value, Double ring = ×2, Triple ring = ×3.</li>
+        <li>Bull: outer bull = <b>25</b>, inner bull (red) = <b>50</b> and counts as a double finish.</li>
+        <li><b>Bust rule:</b> if you go below <b>2</b> (including leaving <b>1</b>), or hit exactly zero without a valid double finish, your score resets back to what it was at the start of that turn.</li>
+      </ul>
+
+      <h4>Legs and sets</h4>
+      <ul>
+        <li>Win a <b>leg</b> by checking out first.</li>
+        <li><b>3 legs</b> wins a <b>set</b>.</li>
+        <li>You choose how many <b>sets</b> decide the match before starting.</li>
+        <li>If someone checks out with only 1–2 darts, the next leg still starts with the <b>other player</b> and they get a full <b>3 darts</b>.</li>
+      </ul>
+
+      <h4>Checkout helper</h4>
+      <ul>
+        <li>Your best checkout line appears next to your score automatically (when possible).</li>
+        <li>It updates after each dart you throw.</li>
+      </ul>
+    `,
+    optionsHTML: `
+      <div class="optionRow">
+        <div>
+          <label>Start score</label>
+          <select id="opt_startScore">
+            <option value="201">201</option>
+            <option value="301" selected>301</option>
+            <option value="501">501</option>
+          </select>
+        </div>
+        <div>
+          <label>Sets to win</label>
+          <select id="opt_setsToWin">
+            <option value="1">1 set</option>
+            <option value="2" selected>2 sets</option>
+            <option value="3">3 sets</option>
+            <option value="4">4 sets</option>
+            <option value="5">5 sets</option>
+          </select>
+        </div>
+        <div>
+          <label>Legs per set</label>
+          <input id="opt_legsPerSet" value="3" disabled />
+        </div>
+      </div>
+    `,
+    initState: (opts)=>({ startScore:+opts.startScore, setsToWin:+opts.setsToWin, legsPerSet:3 })
+  },
+
+  double: {
+    title: "501 Double In / Double Out",
+    pills: ["501", "Double in", "Double out", "Voice"],
+    rulesHTML: `
+      <h4>What this game is</h4>
+      <ul>
+        <li>Everyone starts on <b>501</b>.</li>
+        <li>You must <b>double in</b> before you can start subtracting points.</li>
+        <li>You must <b>double out</b> (or bull 50) to win.</li>
+      </ul>
+
+      <h4>Double in (starting the scoring)</h4>
+      <ul>
+        <li>Until you hit a <b>double</b>, your darts score <b>zero</b> for the purposes of your total.</li>
+        <li>Once you’ve hit a double, you’re “in” and you subtract normally from then on.</li>
+      </ul>
+
+      <h4>Double out (finishing)</h4>
+      <ul>
+        <li>To win, you must reach exactly zero on a <b>double</b> (outer ring) or <b>double bull</b> (50).</li>
+        <li><b>Bust rule:</b> if you go below <b>2</b> (including leaving <b>1</b>), or hit zero without a valid double finish, you reset to the score at the start of that turn.</li>
+        <li>If someone checks out with only 1–2 darts, the next leg still starts with the <b>other player</b> and they get a full <b>3 darts</b>.</li>
+      </ul>
+
+      <h4>Turn flow + voice</h4>
+      <ul>
+        <li>3 darts per player, then it moves on.</li>
+        <li>Your <b>turn total</b> is called out after you’ve thrown your 3 darts.</li>
+      </ul>
+
+      <h4>Legs and sets</h4>
+      <ul>
+        <li>Win a leg by checking out first.</li>
+        <li>3 legs wins a set.</li>
+        <li>Choose sets to win before you begin.</li>
+      </ul>
+    `,
+    optionsHTML: `
+      <div class="optionRow">
+        <div>
+          <label>Sets to win</label>
+          <select id="opt_setsToWin">
+            <option value="1">1 set</option>
+            <option value="2" selected>2 sets</option>
+            <option value="3">3 sets</option>
+            <option value="4">4 sets</option>
+            <option value="5">5 sets</option>
+          </select>
+        </div>
+        <div>
+          <label>Legs per set</label>
+          <input value="3" disabled />
+        </div>
+      </div>
+    `,
+    initState: (opts)=>({ startScore:501, setsToWin:+opts.setsToWin, legsPerSet:3 })
+  },
+
+  round: {
+    title: "Round the World (With Skips)",
+    pills: ["1–20", "Bull to win", "Skips"],
+    rulesHTML: `
+      <h4>Goal</h4>
+      <ul>
+        <li>Be the first to hit <b>1 → 2 → 3 → … → 20</b> in order, then finish on <b>bull</b>.</li>
+        <li>You <b>do not win on 20</b>. You only win by hitting <b>either bull</b> once you’ve reached bull.</li>
+      </ul>
+
+      <h4>How progression works</h4>
+      <ul>
+        <li>You must hit the current target number to move on.</li>
+        <li>If you hit a <b>double</b> of the target, you advance an extra step (skip one number).</li>
+        <li>If you hit a <b>triple</b> of the target, you advance two extra steps (skip two numbers).</li>
+        <li>After 20, your target becomes <b>bull</b> (25 or 50).</li>
+      </ul>
+
+      <h4>Bonus turn (fun rule)</h4>
+      <ul>
+        <li>If you hit the correct target with <b>all 3 darts in your turn</b> (each dart hits whatever the current target is at that moment), you get to throw again.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  clock: {
+    title: "Around the Clock (No Skips)",
+    pills: ["1–20", "Bull to win", "No skips"],
+    rulesHTML: `
+      <h4>Goal</h4>
+      <ul>
+        <li>Hit <b>1 → 2 → … → 20</b> in order, then finish on <b>bull</b>.</li>
+      </ul>
+
+      <h4>No skips version</h4>
+      <ul>
+        <li>Doubles and triples do <b>not</b> jump you ahead.</li>
+        <li>You still only move forward when you hit the current number.</li>
+        <li>After 20, you must hit <b>either bull</b> to win.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  killer: {
+    title: "Killer",
+    pills: ["15–20", "Hits", "Elimination"],
+    rulesHTML: `
+      <h4>Goal</h4>
+      <ul>
+        <li>Become a <b>Killer</b>, then eliminate everyone else.</li>
+      </ul>
+
+      <h4>Setup</h4>
+      <ul>
+        <li>Each player gets a number from <b>15 to 20</b>.</li>
+        <li>To become a Killer, hit your number <b>3 times</b> total (single = 1, double = 2, triple = 3).</li>
+      </ul>
+
+      <h4>Attacking</h4>
+      <ul>
+        <li>Once you are a Killer, you can hit other players’ numbers to remove their hits.</li>
+        <li>If someone’s hits drop to <b>0</b>, they’re <b>out</b>.</li>
+        <li>Last remaining player wins.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  cricket: {
+    title: "Cricket",
+    pills: ["15–20 + Bull", "Marks", "Points"],
+    rulesHTML: `
+      <h4>Numbers used</h4>
+      <ul>
+        <li><b>15, 16, 17, 18, 19, 20</b> and <b>Bull</b>.</li>
+      </ul>
+
+      <h4>Closing a number</h4>
+      <ul>
+        <li>Each number needs <b>3 marks</b> to be closed.</li>
+        <li>Single = 1 mark, Double = 2 marks, Triple = 3 marks.</li>
+        <li>Bull: outer bull (25) = 1 mark, inner bull (50) = 2 marks.</li>
+      </ul>
+
+      <h4>Scoring points</h4>
+      <ul>
+        <li>After you’ve closed a number, extra hits on that number score points <b>only if at least one opponent has not closed it</b>.</li>
+        <li>Example: if you’ve closed 20 and hit another single 20, you add <b>20 points</b> (as long as someone else hasn’t closed 20 yet).</li>
+      </ul>
+
+      <h4>Winning</h4>
+      <ul>
+        <li>You win when you have <b>closed all numbers</b> and you are <b>not behind on points</b>.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  shanghai: {
+    title: "Shanghai",
+    pills: ["20 rounds", "Instant win"],
+    rulesHTML: `
+      <h4>How rounds work</h4>
+      <ul>
+        <li>Round 1 targets <b>1</b>, Round 2 targets <b>2</b>, … Round 20 targets <b>20</b>.</li>
+        <li>You only score if you hit the round’s number.</li>
+        <li><b>Important:</b> the target number only changes <b>after every player has thrown their 3 darts</b> for that round.</li>
+      </ul>
+
+      <h4>Shanghai (instant win)</h4>
+      <ul>
+        <li>If in one turn you hit a <b>single</b>, a <b>double</b>, and a <b>triple</b> of the round’s number, that’s a <b>Shanghai</b> and you win instantly.</li>
+      </ul>
+
+      <h4>If nobody hits a Shanghai</h4>
+      <ul>
+        <li>After 20 rounds, highest total score wins.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  lives: {
+    title: "9 Lives",
+    pills: ["Lives", "Lowest loses"],
+    rulesHTML: `
+      <h4>Goal</h4>
+      <ul>
+        <li>Don’t be the last player to lose all your lives.</li>
+      </ul>
+
+      <h4>How it works</h4>
+      <ul>
+        <li>Everyone starts with <b>9 lives</b>.</li>
+        <li>Each round has a target number (this version chooses a <b>random number 1–20</b> each round).</li>
+        <li>Everyone throws 3 darts and scores only on the target number.</li>
+        <li>The player with the <b>lowest round total</b> loses 1 life.</li>
+        <li>If you <b>miss the board completely</b>, you automatically lose 1 life that round.</li>
+      </ul>
+
+      <h4>Winning</h4>
+      <ul>
+        <li>When you reach 0 lives, you’re out.</li>
+        <li>Last remaining player wins.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  bob27: {
+    title: "Bob’s 27",
+    pills: ["D1→D20", "Add / subtract"],
+    rulesHTML: `
+      <h4>Goal</h4>
+      <ul>
+        <li>Survive the doubles ladder with the highest score.</li>
+      </ul>
+
+      <h4>How it works</h4>
+      <ul>
+        <li>You start on <b>27 points</b>.</li>
+        <li>Round 1 targets <b>D1</b>, then <b>D2</b>, … up to <b>D20</b>.</li>
+        <li>Each dart that hits the correct double adds that double’s value (e.g. D8 adds 16).</li>
+        <li>If you hit <b>none</b> of the correct double with all 3 darts, you subtract that double’s value once.</li>
+        <li>If your score drops to <b>0 or below</b>, you’re out.</li>
+      </ul>
+
+      <h4>Winning</h4>
+      <ul>
+        <li>Highest score after D20 (or last player remaining) wins.</li>
+      </ul>
+    `,
+    optionsHTML: `<div class="muted">No options for this game. Add players, then play.</div>`,
+    initState: ()=>({})
+  },
+
+  highscore: {
+    title: "High Score",
+    pills: ["Rounds", "Total points", "Voice"],
+    rulesHTML: `
+      <h4>Goal</h4>
+      <ul>
+        <li>Score the most points over a fixed number of rounds.</li>
+      </ul>
+
+      <h4>How it works</h4>
+      <ul>
+        <li>Each player throws 3 darts per round.</li>
+        <li>All points count (singles, doubles, triples, bulls).</li>
+        <li>After the final round, highest total wins.</li>
+      </ul>
+
+      <h4>Voice callouts</h4>
+      <ul>
+        <li>Your turn total is called out after you’ve thrown your 3 darts.</li>
+        <li>If you score 180 in a turn, you’ll hear the classic call.</li>
+      </ul>
+    `,
+    optionsHTML: `
+      <div class="optionRow">
+        <div>
+          <label>Rounds</label>
+          <select id="opt_rounds">
+            <option value="10" selected>10 rounds</option>
+            <option value="20">20 rounds</option>
+          </select>
+        </div>
+      </div>
+    `,
+    initState: (opts)=>({ rounds:+opts.rounds })
+  }
+};
+
+/* ---------------------------
+   DOM
+---------------------------- */
+const homePage = document.getElementById("homePage");
+const gamePage = document.getElementById("gamePage");
+const boardPage = document.getElementById("boardPage");
+
+const gameGrid  = document.getElementById("gameGrid");
+const gameTitle = document.getElementById("gameTitle");
+const gameRules = document.getElementById("gameRules");
+const gameOptions = document.getElementById("gameOptions");
+
+const boardTitle = document.getElementById("boardTitle");
+const boardSub   = document.getElementById("boardSub");
+const playersDiv = document.getElementById("players");
+const turnInfo   = document.getElementById("turnInfo");
+
+const targetHint = document.getElementById("targetHint");
+const targetNumEl = document.getElementById("targetNum");
+const targetTextEl= document.getElementById("targetText");
+
+const clickSound = document.getElementById("clickSound");
+const hitSound   = document.getElementById("hitSound");
+const winSound   = document.getElementById("winSound");
+
+const dartCanvas = document.getElementById("dartboard");
+const ctx = dartCanvas.getContext("2d");
+
+/* ---------------------------
+   STATE
+---------------------------- */
+let activeGame = null;
+let gameState = {};
+let players = [];
+let currentPlayer = 0;
+let throwsLeft = 3;
+
+let turnScoredTotal = 0;
+let lastTurnStartScore = null;
+
+let lastHit = null;
+let highlightTimeout = null;
+
+let history = [];
+let legJustWon = false;
+
+/* ---------------------------
+   CHECKOUT TABLE
+---------------------------- */
+const CHECKOUTS = (() => {
+  const m = new Map();
+  const add = (pts, a,b,c) => m.set(pts, [a,b,c].filter(x=>x && x!=="-").join(" "));
+  [
+    [170,"T20","T20","DB"], [167,"T20","T19","DB"], [164,"T20","T18","DB"], [161,"T20","T17","DB"],
+    [160,"T20","T20","D20"], [158,"T20","T20","D19"], [157,"T20","T19","D20"], [156,"T20","T20","D18"],
+    [155,"T20","T19","D19"], [154,"T20","T18","D20"], [153,"T20","T19","D18"], [152,"T20","T20","D16"],
+    [151,"T20","T17","D20"], [150,"T20","T18","D18"], [149,"T20","T19","D16"], [148,"T20","T20","D14"],
+    [147,"T20","T17","D18"], [146,"T20","T18","D16"], [145,"T20","T19","D14"], [144,"T20","T20","D12"],
+    [143,"T20","T17","D16"], [142,"T20","T14","D20"], [141,"T20","T19","D12"], [140,"T20","T20","D10"],
+    [139,"T20","T13","D20"], [138,"T20","T18","D12"], [137,"T20","T19","D10"], [136,"T20","T20","D8"],
+    [135,"T20","T17","D12"], [134,"T20","T16","D13"], [133,"T20","T19","D8"], [132,"T20","T16","D12"],
+    [131,"T20","T13","D16"], [130,"T20","T20","D5"], [129,"T20","T19","D6"], [128,"T18","T14","D16"],
+    [127,"T20","T17","D8"], [126,"T19","T19","D6"], [125,"T20","T15","D10"], [124,"T20","T14","D11"],
+    [123,"T19","T16","D9"], [122,"T18","T18","D7"], [121,"T20","T11","D14"], [120,"T20","20","D20"],
+    [119,"T19","T12","D13"], [118,"T20","18","D20"], [117,"T20","S17","D20"], [116,"T19","19","D20"],
+    [115,"T20","15","D20"], [114,"T20","S14","D20"], [113,"T19","16","D20"], [112,"T20","T12","D8"],
+    [111,"T20","S11","D20"], [110,"T20","T10","D10"], [109,"T20","9","D20"], [108,"T20","16","D16"],
+    [107,"T19","T10","D10"], [106,"T20","T10","D8"], [105,"T20","13","D16"], [104,"T19","15","D16"],
+    [103,"T19","S10","D18"], [102,"T20","S10","D16"], [101,"T20","9","D16"], [100,"T20","D20",""],
+    [99,"T19","S10","D16"], [98,"T20","D19",""], [97,"T19","D20",""], [96,"T20","D18",""],
+    [95,"T19","D19",""], [94,"T18","D20",""], [93,"T19","D18",""], [92,"T20","D16",""],
+    [91,"T17","D20",""], [90,"T20","D15",""], [89,"T19","D16",""], [88,"T20","D14",""],
+    [87,"T17","D18",""], [86,"T18","D16",""], [85,"T15","D20",""], [84,"T20","D12",""],
+    [83,"T17","D16",""], [82,"DB","D16",""], [81,"T19","D12",""], [80,"T20","D10",""],
+    [79,"T19","D11",""], [78,"T18","D12",""], [77,"T19","D10",""], [76,"T20","D8",""],
+    [75,"T17","D12",""], [74,"T14","D16",""], [73,"T19","D8",""], [72,"T16","D12",""],
+    [71,"T13","D16",""], [70,"T18","D8",""], [69,"T19","D6",""], [68,"T16","D10",""],
+    [67,"T9","D20",""], [66,"T10","D18",""], [65,"T11","D16",""], [64,"T16","D8",""],
+    [63,"T13","D12",""], [62,"T10","D16",""], [61,"T15","D8",""], [60,"S20","D20",""],
+    [59,"S19","D20",""], [58,"S18","D20",""], [57,"S17","D20",""], [56,"T16","D4",""],
+    [55,"S15","D20",""], [54,"S14","D20",""], [53,"S13","D20",""], [52,"S12","D20",""],
+    [51,"S11","D20",""], [50,"S10","D20",""], [49,"S9","D20",""], [48,"S16","D16",""],
+    [47,"S7","D20",""], [46,"S6","D20",""], [45,"S13","D16",""], [44,"S12","D16",""],
+    [43,"S3","D20",""], [42,"S10","D16",""], [41,"S9","D16",""], [40,"D20","",""]
+  ].forEach(r => add(...r));
+  for(let n=2;n<=39;n++){
+    if(m.has(n)) continue;
+    if(n % 2 === 0) m.set(n, `D${n/2}`);
+    else m.set(n, `S1 D${(n-1)/2}`);
+  }
+  m.set(1, "—");
+  return m;
+})();
+
+/* =========================================================
+   VOICE (Sexy Aussie male when possible)
+   - Only for: classic, double, highscore
+   - Only AFTER the player finishes their 3 darts (end of turn)
+   - Best effort: browser voice availability differs by device
+========================================================= */
+function hasVoiceMode(){
+  return (activeGame === "classic" || activeGame === "double" || activeGame === "highscore");
+}
+function getVoicesSafe(){
+  try{ return speechSynthesis.getVoices() || []; }catch(e){ return []; }
+}
+function scoreToCalloutText(n){
+  // Special case
+  if(n === 180) return "ONE HUNDRED AND EIGHTY";
+
+  const ones = ["zero","one","two","three","four","five","six","seven","eight","nine","ten",
+                "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  const tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+
+  const wordsUnder100 = (x)=>{
+    if(x < 20) return ones[x];
+    const t = Math.floor(x/10), o = x%10;
+    return tens[t] + (o ? " " + ones[o] : "");
+  };
+
+  if(n < 100) return wordsUnder100(n).toUpperCase();
+  if(n < 200){
+    const rem = n - 100;
+    return ("one hundred" + (rem ? " " + wordsUnder100(rem) : "")).toUpperCase();
+  }
+  return String(n);
+}
+function pickSexyAussieMaleVoice(){
+  // Best effort heuristics:
+  // 1) en-AU male-sounding name tokens if present
+  // 2) any en-AU voice
+  // 3) Australian-ish name tokens
+  // 4) any English voice
+  const voices = getVoicesSafe();
+  const au = voices.filter(v => (v.lang || "").toLowerCase().includes("en-au"));
+  const nameLC = (v)=> (v.name || "").toLowerCase();
+
+  const maleHints = ["male","man","guy","daniel","lee","alex","tom","will","james","oliver","matt","bruce","jack","michael"];
+  const auNameHints = ["australia","australian","aussie","au"];
+
+  const best = (list)=> list.find(v => maleHints.some(h => nameLC(v).includes(h)));
+  return (
+    best(au) ||
+    au[0] ||
+    voices.find(v => auNameHints.some(h => nameLC(v).includes(h))) ||
+    voices.find(v => (v.lang||"").toLowerCase().startsWith("en-") && maleHints.some(h => nameLC(v).includes(h))) ||
+    voices.find(v => (v.lang||"").toLowerCase().startsWith("en-")) ||
+    voices[0]
+  );
+}
+function speakScore(total){
+  if(!hasVoiceMode()) return;
+  if(!("speechSynthesis" in window)) return;
+
+  const text = scoreToCalloutText(total);
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickSexyAussieMaleVoice();
+    if(v) u.voice = v;
+    // Prefer en-AU, but fallback to voice's lang if set
+    u.lang = (v && v.lang) ? v.lang : "en-AU";
+    // Slightly slower, deeper-ish vibe (within what the browser allows)
+    u.rate = 0.92;
+    u.pitch = 0.85;
+    u.volume = 1.0;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+// Ensure voices list is populated in many browsers
+if("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged = ()=>{};
+  // Kick it once:
+  setTimeout(()=>{ getVoicesSafe(); }, 50);
+}
+
+/* ---------------------------
+   UI NAV
+---------------------------- */
+function goHome(){
+  homePage.style.display = "block";
+  gamePage.style.display = "none";
+  boardPage.style.display = "none";
+  hideWinFX();
+}
+function backToGameInfo(){
+  boardPage.style.display = "none";
+  gamePage.style.display = "block";
+  hideWinFX();
+}
+
+/* ---------------------------
+   BUILD HOME GRID
+---------------------------- */
+function buildHome(){
+  gameGrid.innerHTML = Object.entries(GAMES).map(([key,g])=>{
+    const meta = (g.pills||[]).slice(0,4).map(x=>`<span class="pill">${x}</span>`).join("");
+    return `
+      <div class="game-card" onclick="openGame('${key}')">
+        <div class="name">${g.title}</div>
+        <div class="meta">${meta}</div>
+      </div>
+    `;
+  }).join("");
+}
+buildHome();
+
+/* ---------------------------
+   GAME INFO
+---------------------------- */
+let pendingGame = null;
+function openGame(key){
+  clickSound.currentTime = 0;
+  clickSound.play().catch(()=>{});
+  pendingGame = key;
+  const g = GAMES[key];
+  gameTitle.textContent = g.title;
+  gameRules.innerHTML = g.rulesHTML;
+  gameOptions.innerHTML = g.optionsHTML;
+
+  homePage.style.display = "none";
+  boardPage.style.display = "none";
+  gamePage.style.display = "block";
+}
+function startGame(){
+  clickSound.currentTime = 0;
+  clickSound.play().catch(()=>{});
+  activeGame = pendingGame;
+  const g = GAMES[activeGame];
+
+  const opts = readOptions(activeGame);
+  gameState = g.initState(opts);
+
+  resetMatchState();
+  gamePage.style.display = "none";
+  boardPage.style.display = "block";
+
+  boardTitle.textContent = g.title;
+  updateBoardSub();
+  drawBoard();
+  renderPlayers();
+  updateTargetUI();
+}
+function readOptions(key){
+  const opts = {};
+  if(key === "classic"){
+    opts.startScore = document.getElementById("opt_startScore")?.value ?? "301";
+    opts.setsToWin = document.getElementById("opt_setsToWin")?.value ?? "2";
+  }else if(key === "double"){
+    opts.setsToWin = document.getElementById("opt_setsToWin")?.value ?? "2";
+  }else if(key === "highscore"){
+    opts.rounds = document.getElementById("opt_rounds")?.value ?? "10";
+  }
+  return opts;
+}
+
+/* ---------------------------
+   MATCH RESET / PLAYERS
+---------------------------- */
+function resetMatchState(){
+  players = [];
+  currentPlayer = 0;
+  throwsLeft = 3;
+  history = [];
+  turnScoredTotal = 0;
+  lastTurnStartScore = null;
+  lastHit = null;
+  clearTimeout(highlightTimeout);
+  legJustWon = false;
+
+  if(activeGame === "round" || activeGame === "clock") gameState.targets = [];
+  if(activeGame === "killer") gameState.assigned = false;
+  if(activeGame === "shanghai"){ gameState.round = 1; gameState.turnHits = null; gameState.turnsThisRound = 0; }
+  if(activeGame === "lives"){ gameState.round = 1; gameState.target = randInt(1,20); }
+  if(activeGame === "bob27"){ gameState.doubleRound = 1; }
+  if(activeGame === "highscore"){ gameState.round = 1; }
+}
+
+function addPlayer(){
+  const name = prompt("Player name:");
+  if(!name) return;
+
+  const p = { name, eliminated:false };
+
+  if(activeGame === "classic"){
+    p.score = gameState.startScore; p.legs = 0; p.sets = 0; p.checkout = bestCheckoutText(p.score);
+  } else if(activeGame === "double"){
+    p.score = 501; p.in = false; p.legs = 0; p.sets = 0; p.checkout = bestCheckoutText(p.score);
+  } else if(activeGame === "highscore"){
+    p.score = 0;
+  } else if(activeGame === "round" || activeGame === "clock"){
+    p.progress = 1; p.score = 0;
+  } else if(activeGame === "killer"){
+    p.number = null; p.hits = 0; p.isKiller = false;
+  } else if(activeGame === "cricket"){
+    p.points = 0; p.marks = {20:0,19:0,18:0,17:0,16:0,15:0,BULL:0};
+  } else if(activeGame === "shanghai"){
+    p.score = 0;
+  } else if(activeGame === "lives"){
+    p.lives = 9; p.score = 0;
+  } else if(activeGame === "bob27"){
+    p.score = 27; p.out = false;
+  }
+
+  players.push(p);
+
+  if(activeGame === "killer"){
+    assignKillerNumbers();
+  }
+
+  renderPlayers();
+  updateBoardSub();
+  updateTargetUI();
+}
+
+function updateBoardSub(){
+  if(players.length === 0){
+    boardSub.textContent = "Add players to begin.";
+    turnInfo.textContent = "Add players to begin.";
+    return;
+  }
+  const p = players[currentPlayer];
+  const darts = throwsLeft;
+  const base = `Turn: ${p.name} • Darts left: ${darts}`;
+  let extra = "";
+
+  if(activeGame === "classic" || activeGame === "double"){
+    extra = ` • Sets: ${p.sets}/${gameState.setsToWin} • Legs: ${p.legs}/${gameState.legsPerSet}`;
+  }
+  if(activeGame === "highscore"){
+    extra = ` • Round ${gameState.round}/${gameState.rounds}`;
+  }
+  if(activeGame === "shanghai"){
+    extra = ` • Round ${gameState.round}/20 (target ${gameState.round})`;
+  }
+  if(activeGame === "bob27"){
+    extra = ` • Target: D${gameState.doubleRound}`;
+  }
+  if(activeGame === "lives"){
+    extra = ` • Round ${gameState.round} (target ${gameState.target})`;
+  }
+
+  boardSub.textContent = base + extra;
+  turnInfo.textContent = base + extra;
+}
+
+/* ---------------------------
+   DARTBOARD (UPDATED SPACING)
+---------------------------- */
+function boardRadii(r){
+  const outerRadius = r - 98;
+  const ringW = 26;
+
+  const doubleOuter = outerRadius;
+  const doubleInner = doubleOuter - ringW;
+
+  const gapTripleToDouble = 60;
+  const tripleOuter = doubleInner - gapTripleToDouble;
+  const tripleInner = tripleOuter - ringW;
+
+  const bullOuter = 48;
+  const bullInner = 24;
+
+  const numberRadius = outerRadius + 58;
+
+  return { outerRadius, doubleOuter, doubleInner, tripleOuter, tripleInner, bullOuter, bullInner, numberRadius };
+}
+
+function drawBoard(){
+  const w = dartCanvas.width;
+  const r = w/2;
+  ctx.clearRect(0,0,w,w);
+
+  const {
+    outerRadius,doubleOuter,doubleInner,tripleOuter,tripleInner,
+    bullOuter,bullInner,numberRadius
+  } = boardRadii(r);
+
+  ctx.save();
+  ctx.translate(r,r);
+
+  if(lastHit){
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = "rgba(255,213,74,0.85)";
+
+    if(lastHit.type === "BULL25"){
+      ctx.beginPath();
+      ctx.arc(0,0,bullOuter,0,Math.PI*2);
+      ctx.arc(0,0,bullInner,0,Math.PI*2,true);
+      ctx.fill();
+    }else if(lastHit.type === "BULL50"){
+      ctx.beginPath();
+      ctx.arc(0,0,bullInner,0,Math.PI*2);
+      ctx.fill();
+    }else if(lastHit.type === "SEG"){
+      const start = lastHit.start, end = lastHit.end;
+      let rOut = doubleInner, rIn = bullOuter;
+      if(lastHit.ring === "DOUBLE"){ rOut = doubleOuter; rIn = doubleInner; }
+      if(lastHit.ring === "TRIPLE"){ rOut = tripleOuter; rIn = tripleInner; }
+      if(lastHit.ring === "SINGLE"){ rOut = doubleInner; rIn = bullOuter; }
+
+      ctx.beginPath();
+      ctx.arc(0,0,rOut,start,end);
+      ctx.arc(0,0,rIn,end,start,true);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  for(let i=0;i<20;i++){
+    const start = (i*(2*Math.PI/20)) - (Math.PI/2) - (Math.PI/20);
+    const end   = start + (2*Math.PI/20);
+    const isBlack = (i%2===0);
+
+    ctx.beginPath();
+    ctx.arc(0,0,tripleInner,start,end);
+    ctx.arc(0,0,bullOuter,end,start,true);
+    ctx.closePath();
+    ctx.fillStyle = isBlack ? "#0a0a0a" : "#f2f2f2";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0,0,tripleOuter,start,end);
+    ctx.arc(0,0,tripleInner,end,start,true);
+    ctx.closePath();
+    ctx.fillStyle = isBlack ? "#ff0000" : "#008000";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0,0,doubleInner,start,end);
+    ctx.arc(0,0,tripleOuter,end,start,true);
+    ctx.closePath();
+    ctx.fillStyle = isBlack ? "#0a0a0a" : "#f2f2f2";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0,0,doubleOuter,start,end);
+    ctx.arc(0,0,doubleInner,end,start,true);
+    ctx.closePath();
+    ctx.fillStyle = isBlack ? "#ff0000" : "#008000";
+    ctx.fill();
+  }
+
+  ctx.strokeStyle = "#bfc7cf";
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  const radialStart = bullOuter + 2;
+
+  for(let i=0;i<20;i++){
+    const ang = (i*(2*Math.PI/20)) - (Math.PI/2) - (Math.PI/20);
+    ctx.beginPath();
+    ctx.moveTo(radialStart*Math.cos(ang), radialStart*Math.sin(ang));
+    ctx.lineTo(doubleOuter*Math.cos(ang), doubleOuter*Math.sin(ang));
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+  }
+
+  const ringStroke = (rad, lw)=>{
+    ctx.beginPath();
+    ctx.arc(0,0,rad,0,Math.PI*2);
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  };
+  ringStroke(doubleOuter, 5.5);
+  ringStroke(doubleInner, 4.2);
+  ringStroke(tripleOuter, 4.2);
+  ringStroke(tripleInner, 4.2);
+
+  // Bulls: full circles
+  ctx.beginPath();
+  ctx.arc(0,0,bullOuter,0,Math.PI*2);
+  ctx.fillStyle = "#008000";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0,0,bullInner,0,Math.PI*2);
+  ctx.fillStyle = "#ff0000";
+  ctx.fill();
+
+  ringStroke(bullOuter, 4.2);
+  ringStroke(bullInner, 4.2);
+
+  ctx.restore();
+
+  // Numbers around board
+  ctx.save();
+  ctx.font = "900 36px Segoe UI, Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "rgba(0,0,0,0.90)";
+  ctx.lineWidth = 7;
+  ctx.shadowColor = "rgba(0,0,0,0.65)";
+  ctx.shadowBlur = 10;
+
+  for(let i=0;i<20;i++){
+    const angle = (i*(2*Math.PI/20)) - Math.PI/2;
+    const x = r + Math.cos(angle) * numberRadius;
+    const y = r + Math.sin(angle) * numberRadius;
+    const n = dartNumbersOrder[i];
+    ctx.strokeText(n, x, y);
+    ctx.fillText(n, x, y);
+  }
+  ctx.restore();
+}
+
+/* ---------------------------
+   HIT TEST + SCORE
+---------------------------- */
+function getHitFromPoint(x, y){
+  const r = dartCanvas.width/2;
+  const dx = x - r, dy = y - r;
+  const dist = Math.hypot(dx, dy);
+
+  const {doubleOuter,doubleInner,tripleOuter,tripleInner,bullOuter,bullInner} = boardRadii(r);
+
+  if(dist > doubleOuter) return { type:"MISS", score:0, label:"MISS" };
+
+  if(dist <= bullInner) return { type:"BULL50", score:50, label:"DB", isDouble:true };
+  if(dist <= bullOuter) return { type:"BULL25", score:25, label:"SB", isDouble:false };
+
+  let angle = Math.atan2(dy, dx);
+  if(angle < 0) angle += 2*Math.PI;
+
+  const raw = (angle + (Math.PI/2) + (Math.PI/20)) % (2*Math.PI);
+  const seg = Math.floor(raw / (2*Math.PI/20));
+  const number = dartNumbersOrder[seg];
+
+  let ring = "SINGLE";
+  let mult = 1;
+
+  if(dist >= tripleInner && dist <= tripleOuter){ ring="TRIPLE"; mult=3; }
+  else if(dist >= doubleInner && dist <= doubleOuter){ ring="DOUBLE"; mult=2; }
+
+  const score = number * mult;
+  const label = (mult===3 ? "T" : mult===2 ? "D" : "S") + number;
+
+  const start = (seg*(2*Math.PI/20)) - (Math.PI/2) - (Math.PI/20);
+  const end = start + (2*Math.PI/20);
+
+  return { type:"SEG", score, number, mult, ring, label, isDouble:(mult===2), start, end };
+}
+
+dartCanvas.addEventListener("click", (e)=>{
+  if(players.length === 0) return;
+  const rect = dartCanvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (dartCanvas.width / rect.width);
+  const y = (e.clientY - rect.top)  * (dartCanvas.height / rect.height);
+
+  const hit = getHitFromPoint(x,y);
+  processThrow(hit);
+});
+
+/* ---------------------------
+   MISS + UNDO
+---------------------------- */
+function registerMiss(){
+  if(players.length === 0) return;
+  processThrow({ type:"MISS", score:0, label:"MISS" });
+}
+
+function pushHistory(snapshot){ history.push(JSON.stringify(snapshot)); }
+function popHistory(){ const s = history.pop(); return s ? JSON.parse(s) : null; }
+
+function snapshotState(){
+  return {
+    activeGame,
+    gameState: structuredClone(gameState),
+    players: structuredClone(players),
+    currentPlayer,
+    throwsLeft,
+    turnScoredTotal,
+    lastTurnStartScore,
+    lastHit: structuredClone(lastHit),
+    legJustWon
+  };
+}
+function restoreState(snap){
+  activeGame = snap.activeGame;
+  gameState = snap.gameState;
+  players = snap.players;
+  currentPlayer = snap.currentPlayer;
+  throwsLeft = snap.throwsLeft;
+  turnScoredTotal = snap.turnScoredTotal;
+  lastTurnStartScore = snap.lastTurnStartScore;
+  lastHit = snap.lastHit;
+  legJustWon = snap.legJustWon;
+
+  drawBoard();
+  renderPlayers();
+  updateBoardSub();
+  updateTargetUI();
+}
+function undoLast(){
+  const prev = popHistory();
+  if(!prev) return;
+  restoreState(prev);
+}
+
+/* ---------------------------
+   TURN / THROW ENGINE
+---------------------------- */
+function processThrow(hit){
+  if(players.length === 0) return;
+  const p = players[currentPlayer];
+  if(p.eliminated) { nextActivePlayer(); return; }
+
+  pushHistory(snapshotState());
+
+  // Start-of-turn bookkeeping
+  if((activeGame === "classic" || activeGame === "double") && throwsLeft === 3){
+    lastTurnStartScore = p.score;
+    turnScoredTotal = 0;
+  }
+  if(activeGame === "highscore" && throwsLeft === 3){
+    turnScoredTotal = 0;
+  }
+  if(activeGame === "round" && throwsLeft === 3){
+    gameState.perfectTurn = true;
+  }
+  if(activeGame === "shanghai" && throwsLeft === 3){
+    gameState.turnHits = {single:false,double:false,triple:false};
+  }
+
+  // Highlight state
+  if(hit.type === "BULL50"){
+    lastHit = { type:"BULL50" };
+  }else if(hit.type === "BULL25"){
+    lastHit = { type:"BULL25" };
+  }else if(hit.type === "MISS"){
+    lastHit = { type:"MISS" };
+  }else{
+    lastHit = { type:"SEG", ring: hit.ring, start: hit.start, end: hit.end };
+  }
+  drawBoard();
+
+  hitSound.currentTime = 0;
+  hitSound.play().catch(()=>{});
+
+  let counted = 0;
+
+  if(activeGame === "classic"){
+    counted = applyX01Classic(hit);
+    turnScoredTotal += counted;
+  }
+  else if(activeGame === "double"){
+    counted = apply501Double(hit);
+    turnScoredTotal += counted;
+  }
+  else if(activeGame === "highscore"){
+    counted = applyHighScore(hit);
+    turnScoredTotal += counted;
+  }
+  else if(activeGame === "round"){
+    applyRoundTheWorld(hit);
+  }
+  else if(activeGame === "clock"){
+    applyAroundTheClock(hit);
+  }
+  else if(activeGame === "killer"){
+    applyKiller(hit);
+  }
+  else if(activeGame === "cricket"){
+    applyCricket(hit);
+  }
+  else if(activeGame === "shanghai"){
+    applyShanghai(hit);
+  }
+  else if(activeGame === "lives"){
+    apply9Lives(hit);
+  }
+  else if(activeGame === "bob27"){
+    applyBobs27(hit);
+  }
+
+  if(activeGame === "classic" || activeGame === "double"){
+    players.forEach(pl => pl.checkout = bestCheckoutText(pl.score));
+  }
+
+  // Leg ended on this dart -> don't reduce throwsLeft
+  if(legJustWon){
+    legJustWon = false;
+    return;
+  }
+
+  // Reduce darts left
+  throwsLeft = Math.max(0, throwsLeft - 1);
+
+  renderPlayers();
+  updateBoardSub();
+  updateTargetUI();
+
+  clearTimeout(highlightTimeout);
+  highlightTimeout = setTimeout(()=>{ lastHit=null; drawBoard(); }, 260);
+
+  // END OF TURN: call out the turn total (ONLY for classic/double/highscore)
+  if(throwsLeft === 0){
+    if(hasVoiceMode()){
+      speakScore(turnScoredTotal);
+    }
+
+    if(activeGame === "round" && gameState.perfectTurn === true){
+      throwsLeft = 3;
+      updateBoardSub();
+      return;
+    }
+
+    if(activeGame === "shanghai"){
+      const aliveCount = players.filter(pp=>!pp.eliminated).length;
+      gameState.turnsThisRound = (gameState.turnsThisRound || 0) + 1;
+
+      if(gameState.turnsThisRound >= aliveCount){
+        gameState.turnsThisRound = 0;
+        if(gameState.round < 20){
+          gameState.round += 1;
+        }else{
+          finishHighestWins("Shanghai");
+          return;
+        }
+      }
+    }
+
+    nextActivePlayer();
+  }
+}
+
+function nextActivePlayer(){
+  throwsLeft = 3;
+  turnScoredTotal = 0;
+  lastTurnStartScore = null;
+
+  let tries = 0;
+  do{
+    currentPlayer = (currentPlayer + 1) % players.length;
+    tries++;
+  }while(players[currentPlayer].eliminated && tries <= players.length+1);
+
+  updateBoardSub();
+  updateTargetUI();
+  renderPlayers();
+
+  if(currentPlayer === 0){
+    if(activeGame === "highscore"){
+      if(gameState.round < gameState.rounds) gameState.round++;
+      else finishHighScoreIfOver();
+    }
+    if(activeGame === "lives"){
+      end9LivesRound();
+    }
+    if(activeGame === "bob27"){
+      endBobs27Round();
+    }
+  }
+}
+
+/* ---------------------------
+   GAME LOGIC
+---------------------------- */
+function applyX01Classic(hit){
+  const p = players[currentPlayer];
+  if(hit.type === "MISS") return 0;
+
+  const score = hit.score;
+  const newScore = p.score - score;
+
+  if(newScore === 0){
+    const validFinish = (hit.type === "BULL50") || (hit.isDouble === true);
+    if(validFinish){
+      p.score = 0;
+      winLeg(p.name);
+      return score;
+    }
+    p.score = lastTurnStartScore;
+    throwsLeft = 1;
+    return score;
+  }
+
+  // leaving 1 is a bust; negative is bust; lowest finishable is 2
+  if(newScore < 2){
+    p.score = lastTurnStartScore;
+    throwsLeft = 1;
+    return score;
+  }
+
+  p.score = newScore;
+  return score;
+}
+
+function apply501Double(hit){
+  const p = players[currentPlayer];
+  if(hit.type === "MISS") return 0;
+
+  if(!p.in){
+    const isDoubleIn = (hit.type === "BULL50") || (hit.isDouble === true);
+    if(!isDoubleIn) return 0;
+    p.in = true;
+  }
+
+  const score = hit.score;
+  const newScore = p.score - score;
+
+  if(newScore === 0){
+    const validFinish = (hit.type === "BULL50") || (hit.isDouble === true);
+    if(validFinish){
+      p.score = 0;
+      winLeg(p.name);
+      return score;
+    }else{
+      p.score = lastTurnStartScore;
+      throwsLeft = 1;
+      return score;
+    }
+  }
+
+  if(newScore < 2){
+    p.score = lastTurnStartScore;
+    throwsLeft = 1;
+    return score;
+  }
+
+  p.score = newScore;
+  return score;
+}
+
+function applyHighScore(hit){
+  const p = players[currentPlayer];
+  const s = (hit.type === "MISS") ? 0 : hit.score;
+  p.score += s;
+  return s;
+}
+
+function finishHighScoreIfOver(){
+  if(gameState.round !== gameState.rounds) return;
+  finishHighestWins("High Score");
+}
+function finishHighestWins(label){
+  const alive = players.filter(p=>!p.eliminated);
+  if(alive.length === 0) return;
+  const best = alive.reduce((a,b)=> (b.score>a.score ? b : a), alive[0]);
+  showWin(best.name, `${label} winner • ${best.score} points`);
+}
+
+function winLeg(winnerName){
+  legJustWon = true;
+
+  const winnerIndex = players.findIndex(p=>p.name === winnerName);
+  const winner = players[winnerIndex];
+  if(!winner) return;
+
+  winner.legs += 1;
+
+  if(winner.legs >= gameState.legsPerSet){
+    winner.legs = 0;
+    winner.sets += 1;
+
+    if(winner.sets >= gameState.setsToWin){
+      showWin(winner.name, "MATCH WINNER");
+      return;
+    }
+  }
+
+  players.forEach(p=>{
+    if(activeGame === "classic"){
+      p.score = gameState.startScore;
+      p.checkout = bestCheckoutText(p.score);
+    }else if(activeGame === "double"){
+      p.score = 501;
+      p.in = false;
+      p.checkout = bestCheckoutText(p.score);
+    }
+  });
+
+  // next leg starts with the other player, full 3 darts
+  currentPlayer = (winnerIndex + 1) % players.length;
+
+  throwsLeft = 3;
+  turnScoredTotal = 0;
+  lastTurnStartScore = null;
+
+  updateBoardSub();
+  renderPlayers();
+  updateTargetUI();
+}
+
+function applyRoundTheWorld(hit){
+  const p = players[currentPlayer];
+  if(hit.type === "MISS"){ gameState.perfectTurn = false; return; }
+
+  const stage = p.progress;
+  const needBull = stage >= 21;
+
+  if(needBull){
+    if(hit.type === "BULL25" || hit.type === "BULL50"){
+      showWin(p.name, "Round the World winner");
+    }else{
+      gameState.perfectTurn = false;
+    }
+    return;
+  }
+
+  if(hit.type === "SEG" && hit.number === stage){
+    const adv = hit.mult === 2 ? 2 : hit.mult === 3 ? 3 : 1;
+    p.progress += adv;
+    if(p.progress > 20) p.progress = 21;
+  }else{
+    gameState.perfectTurn = false;
+  }
+}
+
+function applyAroundTheClock(hit){
+  const p = players[currentPlayer];
+  if(hit.type === "MISS") return;
+
+  const stage = p.progress;
+  const needBull = stage >= 21;
+
+  if(needBull){
+    if(hit.type === "BULL25" || hit.type === "BULL50"){
+      showWin(p.name, "Around the Clock winner");
+    }
+    return;
+  }
+
+  if(hit.type === "SEG" && hit.number === stage){
+    p.progress += 1;
+    if(p.progress > 20) p.progress = 21;
+  }
+}
+
+function assignKillerNumbers(){
+  if(players.length === 0) return;
+  const pool = [15,16,17,18,19,20];
+  const shuffled = pool.sort(()=>Math.random()-0.5);
+  players.forEach((p,i)=>{
+    p.number = shuffled[i % shuffled.length];
+    p.hits = 0;
+    p.isKiller = false;
+    p.eliminated = false;
+  });
+}
+
+function applyKiller(hit){
+  const p = players[currentPlayer];
+  if(!p.number) assignKillerNumbers();
+
+  if(hit.type === "MISS") return;
+
+  const marks = (hit.type === "BULL25" || hit.type === "BULL50") ? 0 : (hit.mult || 1);
+  const num = hit.number;
+
+  if(hit.type === "SEG" && num === p.number){
+    p.hits = Math.min(3, p.hits + marks);
+    if(p.hits >= 3) p.isKiller = true;
+    return;
+  }
+
+  if(p.isKiller && hit.type === "SEG"){
+    const target = players.find(x => !x.eliminated && x.number === num);
+    if(target && target !== p){
+      target.hits = Math.max(0, target.hits - marks);
+      if(target.hits === 0) target.eliminated = true;
+      checkKillerWin();
+    }
+  }
+}
+
+function checkKillerWin(){
+  const alive = players.filter(p=>!p.eliminated);
+  if(alive.length === 1){
+    showWin(alive[0].name, "Killer winner");
+  }
+}
+
+function applyCricket(hit){
+  const p = players[currentPlayer];
+  if(hit.type === "MISS") return;
+
+  const key = (hit.type === "BULL25" || hit.type === "BULL50") ? "BULL" : String(hit.number);
+  const allowed = ["15","16","17","18","19","20","BULL"];
+  if(!allowed.includes(key)) return;
+
+  let marks = 0;
+  let pointsVal = 0;
+
+  if(key === "BULL"){
+    marks = (hit.type === "BULL50") ? 2 : 1;
+    pointsVal = 25;
+  }else{
+    marks = hit.mult || 1;
+    pointsVal = +key;
+  }
+
+  const before = p.marks[key];
+  const after = Math.min(3, before + marks);
+  p.marks[key] = after;
+
+  const overflow = (before + marks) - 3;
+  if(overflow > 0){
+    const someoneOpen = players.some(op => op !== p && (op.marks[key] ?? 0) < 3);
+    if(someoneOpen){
+      p.points += overflow * pointsVal;
+    }
+  }
+
+  checkCricketWin();
+}
+
+function checkCricketWin(){
+  const alive = players.filter(p=>!p.eliminated);
+  if(alive.length === 0) return;
+
+  const allClosed = (pl)=> ["20","19","18","17","16","15","BULL"].every(k => (pl.marks[k] ?? 0) >= 3);
+  const candidates = alive.filter(allClosed);
+  if(candidates.length === 0) return;
+
+  candidates.forEach(c=>{
+    const behind = alive.some(o => o.points > c.points);
+    if(!behind){
+      showWin(c.name, "Cricket winner");
+    }
+  });
+}
+
+function applyShanghai(hit){
+  const p = players[currentPlayer];
+  const target = gameState.round;
+
+  if(hit.type === "SEG" && hit.number === target){
+    p.score += hit.score;
+
+    if(hit.mult === 1) gameState.turnHits.single = true;
+    if(hit.mult === 2) gameState.turnHits.double = true;
+    if(hit.mult === 3) gameState.turnHits.triple = true;
+
+    if(gameState.turnHits.single && gameState.turnHits.double && gameState.turnHits.triple){
+      showWin(p.name, "SHANGHAI! Instant win");
+    }
+  }
+}
+
+function apply9Lives(hit){
+  const p = players[currentPlayer];
+  const target = gameState.target;
+
+  if(hit.type === "MISS"){
+    p._missedBoardThisRound = true;
+    return;
+  }
+
+  if(hit.type === "SEG" && hit.number === target){
+    p._roundTotal = (p._roundTotal || 0) + hit.score;
+  }
+}
+
+function end9LivesRound(){
+  const alive = players.filter(p=>!p.eliminated && p.lives>0);
+  if(alive.length <= 1){
+    if(alive[0]) showWin(alive[0].name, "9 Lives winner");
+    return;
+  }
+
+  const missed = alive.filter(p=>p._missedBoardThisRound);
+  if(missed.length > 0){
+    missed.forEach(p=>{
+      p.lives -= 1;
+      if(p.lives <= 0) p.eliminated = true;
+    });
+  }else{
+    alive.forEach(p=>{ p._roundTotal = p._roundTotal || 0; });
+    const min = Math.min(...alive.map(p=>p._roundTotal));
+    alive.filter(p=>p._roundTotal === min).forEach(p=>{
+      p.lives -= 1;
+      if(p.lives <= 0) p.eliminated = true;
+    });
+  }
+
+  players.forEach(p=>{
+    p._roundTotal = 0;
+    p._missedBoardThisRound = false;
+  });
+
+  gameState.round += 1;
+  gameState.target = randInt(1,20);
+
+  const still = players.filter(p=>!p.eliminated && p.lives>0);
+  if(still.length === 1){
+    showWin(still[0].name, "9 Lives winner");
+  }
+}
+
+function applyBobs27(hit){
+  const p = players[currentPlayer];
+  if(p.out || p.eliminated) return;
+
+  const targetD = gameState.doubleRound;
+  const doubleValue = targetD * 2;
+
+  if(throwsLeft === 3) p._hitDoubleThisTurn = false;
+
+  if(hit.type === "SEG" && hit.number === targetD && hit.mult === 2){
+    p.score += doubleValue;
+    p._hitDoubleThisTurn = true;
+  }
+
+  if(throwsLeft === 1){
+    if(!p._hitDoubleThisTurn){
+      p.score -= doubleValue;
+    }
+    if(p.score <= 0){
+      p.out = true;
+      p.eliminated = true;
+    }
+  }
+}
+
+function endBobs27Round(){
+  if(gameState.doubleRound < 20){
+    gameState.doubleRound += 1;
+    return;
+  }
+  const alive = players.filter(p=>!p.eliminated);
+  if(alive.length === 0) return;
+  const best = alive.reduce((a,b)=> (b.score>a.score ? b : a), alive[0]);
+  showWin(best.name, "Bob’s 27 winner");
+}
+
+/* ---------------------------
+   TARGET UI
+---------------------------- */
+function updateTargetUI(){
+  if(players.length === 0){
+    targetHint.style.display = "none";
+    return;
+  }
+
+  if(activeGame === "round" || activeGame === "clock"){
+    const p = players[currentPlayer];
+    const stage = p.progress;
+    targetHint.style.display = "flex";
+    if(stage >= 21){
+      targetNumEl.textContent = "🎯";
+      targetTextEl.textContent = "Hit either bull to win";
+    }else{
+      targetNumEl.textContent = stage;
+      targetTextEl.textContent = (activeGame === "round")
+        ? "Hit this number to move on (double skips 1, triple skips 2)"
+        : "Hit this number to move on (no skips)";
+    }
+    return;
+  }
+
+  if(activeGame === "shanghai"){
+    targetHint.style.display = "flex";
+    targetNumEl.textContent = gameState.round;
+    targetTextEl.textContent = "Only score on this number this round";
+    return;
+  }
+
+  if(activeGame === "lives"){
+    targetHint.style.display = "flex";
+    targetNumEl.textContent = gameState.target;
+    targetTextEl.textContent = "Only score on this number this round";
+    return;
+  }
+
+  if(activeGame === "bob27"){
+    targetHint.style.display = "flex";
+    targetNumEl.textContent = "D" + gameState.doubleRound;
+    targetTextEl.textContent = "Hit the correct double to add points";
+    return;
+  }
+
+  targetHint.style.display = "none";
+}
+
+/* ---------------------------
+   RENDER PLAYERS
+---------------------------- */
+function bestCheckoutText(score){
+  if(activeGame !== "classic" && activeGame !== "double") return "";
+  if(score > 170 || score < 2) return "—";
+  return CHECKOUTS.get(score) || "—";
+}
+
+function renderPlayers(){
+  if(players.length === 0){
+    playersDiv.innerHTML = `<div class="muted">No players yet.</div>`;
+    return;
+  }
+
+  playersDiv.innerHTML = players.map((p,i)=>{
+    const turn = (i === currentPlayer && !p.eliminated) ? `<span class="turnMarker">●</span>` : ``;
+
+    let right = "";
+    let meta = "";
+
+    if(activeGame === "classic" || activeGame === "double"){
+      right = `<div class="playerScore">${p.score}</div>`;
+      meta = `
+        <div class="playerMeta">
+          <span class="tag">Sets: <b>${p.sets}</b></span>
+          <span class="tag">Legs: <b>${p.legs}</b></span>
+          <span class="tag checkoutTag">Checkout: <b>${p.checkout || "—"}</b></span>
+          ${activeGame==="double" ? `<span class="tag">${p.in ? "IN" : "Not in"}</span>` : ``}
+        </div>
+      `;
+    }else if(activeGame === "highscore"){
+      right = `<div class="playerScore">${p.score}</div>`;
+      meta = `<div class="playerMeta"><span class="tag">Total points</span></div>`;
+    }else if(activeGame === "round" || activeGame === "clock"){
+      right = `<div class="playerScore">${p.progress >= 21 ? "BULL" : p.progress}</div>`;
+      meta = `<div class="playerMeta"><span class="tag">Next target</span></div>`;
+    }else if(activeGame === "killer"){
+      right = `<div class="playerScore">${p.eliminated ? "OUT" : (p.isKiller ? "KILLER" : `${p.hits}/3`)}</div>`;
+      meta = `<div class="playerMeta"><span class="tag">Number: <b>${p.number ?? "—"}</b></span><span class="tag">Hits: <b>${p.hits}</b></span></div>`;
+    }else if(activeGame === "cricket"){
+      right = `<div class="playerScore">${p.points}</div>`;
+      const marks = (k)=> "●".repeat(Math.min(3,p.marks[k]||0)) + "○".repeat(Math.max(0,3-(p.marks[k]||0)));
+      meta = `
+        <div class="playerMeta">
+          <span class="tag">20 ${marks("20")}</span>
+          <span class="tag">19 ${marks("19")}</span>
+          <span class="tag">18 ${marks("18")}</span>
+          <span class="tag">17 ${marks("17")}</span>
+          <span class="tag">16 ${marks("16")}</span>
+          <span class="tag">15 ${marks("15")}</span>
+          <span class="tag">B ${marks("BULL")}</span>
+        </div>
+      `;
+    }else if(activeGame === "shanghai"){
+      right = `<div class="playerScore">${p.score}</div>`;
+      meta = `<div class="playerMeta"><span class="tag">Total</span><span class="tag">Round ${gameState.round}/20</span></div>`;
+    }else if(activeGame === "lives"){
+      right = `<div class="playerScore">${p.eliminated ? "OUT" : p.lives}</div>`;
+      meta = `<div class="playerMeta"><span class="tag">Lives</span><span class="tag">Target ${gameState.target}</span></div>`;
+    }else if(activeGame === "bob27"){
+      right = `<div class="playerScore">${p.eliminated ? "OUT" : p.score}</div>`;
+      meta = `<div class="playerMeta"><span class="tag">Target D${gameState.doubleRound}</span></div>`;
+    }
+
+    return `
+      <div class="playerCard" style="${p.eliminated ? 'opacity:0.55' : ''}">
+        <div class="playerTop">
+          <div class="playerName">${turn}${p.name}</div>
+          ${right}
+        </div>
+        ${meta}
+      </div>
+    `;
+  }).join("");
+}
+
+/* ---------------------------
+   WIN FX
+---------------------------- */
+const fxCanvas = document.getElementById("fxCanvas");
+const fxCtx = fxCanvas.getContext("2d");
+const winBanner = document.getElementById("winBanner");
+const winTitle = document.getElementById("winTitle");
+const winSub   = document.getElementById("winSub");
+
+let fxRunning = false;
+let particles = [];
+
+function resizeFx(){
+  fxCanvas.width = window.innerWidth * devicePixelRatio;
+  fxCanvas.height = window.innerHeight * devicePixelRatio;
+}
+window.addEventListener("resize", resizeFx);
+
+function showWin(name, subtitle){
+  winTitle.textContent = `${name} WINS!`;
+  winSub.textContent = subtitle || "Game shot!";
+  winBanner.style.display = "flex";
+  fxCanvas.style.display = "block";
+  resizeFx();
+
+  winSound.currentTime = 0;
+  winSound.play().catch(()=>{});
+  startFireworks();
+}
+function hideWinFX(){
+  winBanner.style.display = "none";
+  fxCanvas.style.display = "none";
+  fxRunning = false;
+  particles = [];
+  fxCtx.clearRect(0,0,fxCanvas.width, fxCanvas.height);
+}
+function startFireworks(){
+  fxRunning = true;
+  particles = [];
+  for(let i=0;i<10;i++) setTimeout(()=>spawnBurst(), i*220);
+  requestAnimationFrame(fxLoop);
+  setTimeout(()=>{ hideWinFX(); }, 4200);
+}
+function spawnBurst(){
+  const w = fxCanvas.width, h = fxCanvas.height;
+  const cx = (Math.random()*0.8 + 0.1) * w;
+  const cy = (Math.random()*0.45 + 0.15) * h;
+  for(let i=0;i<70;i++){
+    const ang = Math.random()*Math.PI*2;
+    const spd = (Math.random()*2.8 + 2.4) * devicePixelRatio;
+    particles.push({ x:cx, y:cy, vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd, life:Math.random()*60+50, size:Math.random()*2.6+1.4 });
+  }
+}
+function fxLoop(){
+  if(!fxRunning) return;
+  fxCtx.clearRect(0,0,fxCanvas.width, fxCanvas.height);
+  fxCtx.fillStyle = "rgba(0,0,0,0.22)";
+  fxCtx.fillRect(0,0,fxCanvas.width, fxCanvas.height);
+  fxCtx.fillStyle = "rgba(255,213,74,0.95)";
+  particles.forEach(p=>{
+    p.x += p.vx; p.y += p.vy; p.vy += 0.06*devicePixelRatio; p.life -= 1;
+    fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size*devicePixelRatio, 0, Math.PI*2); fxCtx.fill();
+  });
+  particles = particles.filter(p=>p.life > 0);
+  if(particles.length < 40 && Math.random() < 0.05) spawnBurst();
+  requestAnimationFrame(fxLoop);
+}
+
+/* ---------------------------
+   HELPERS
+---------------------------- */
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+
+/* ---------------------------
+   START
+---------------------------- */
+goHome();
+drawBoard();
+</script>
+</body>
+</html>
